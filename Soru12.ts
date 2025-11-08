@@ -1,0 +1,13 @@
+type GetReturnType<T> = T extends (...args: any[]) => infer R ? R : never;
+
+const fn1 = () => "hello";
+const fn2 = (a: number) => a * 2;
+
+let ret1: GetReturnType<typeof fn1> = "world";
+let ret2: GetReturnType<typeof fn2> = 100;
+
+// @ts-expect-error 
+let error1: GetReturnType<typeof fn1> = 123; 
+
+console.log("Dönüş Tipi Başarılı (1):", ret1);
+console.log("Dönüş Tipi Başarılı (2):", ret2);
